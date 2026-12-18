@@ -3,12 +3,13 @@ const {json,env,supabase}=require("./_lib");
 module.exports=async function(req,res){
  if(req.method!=="POST") return json(res,405,{error:"Method not allowed"});
  try{
+  const chunks=[]; for await (const chunk of req) chunks.push(Buffer.from(chunk));
+  const raw=Buffer.concat(chunks);
   const signature=req.headers["x-razorpay-signature"];
-  const raw=typeof req.body==="string"?req.body:JSON.stringify(req.body||{});
   const expected=crypto.createHmac("sha256",env("RAZORPAY_WEBHOOK_SECRET")).update(raw).digest("hex");
   if(typeof signature!=="string"||signature.length!==expected.length||!crypto.timingSafeEqual(Buffer.from(signature),Buffer.from(expected)))
    return json(res,400,{error:"Invalid webhook signature"});
-  const event=typeof req.body==="string"?JSON.parse(req.body):req.body;
+  const event=JSON.parse(raw.toString("utf8"));
   if(event.event==="payment.captured"){
    const p=event.payload?.payment?.entity;
    if(p?.order_id){
@@ -29,3 +30,4 @@ module.exports=async function(req,res){
   return json(res,200,{received:true});
  }catch(e){return json(res,500,{error:"Webhook processing failed"});}
 };
+module.exports.config={api:{bodyParser:false}};
