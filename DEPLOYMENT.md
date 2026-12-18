@@ -50,3 +50,11 @@ The Aflaatoon Bazaar event is seeded as draft. After pricing and inventory are a
 
 ## Important
 This is an initial integration foundation, not a production-ready checkout. Keep the event in draft and do not accept public payments until the blockers above are resolved and end-to-end tests pass.
+
+
+## Expanded project plans
+See the complete working drafts:
+- `docs/MASTER-PLATFORM-PLAN.md` — product specification, screen drafts, technical architecture, data model, APIs and security.
+- `docs/DEPLOYMENT-OPTIONS.md` — Vercel, Netlify, Cloudflare and VPS deployment paths, environments and secret matrix.
+- `docs/IMPLEMENTATION-ROADMAP.md` — phased build plan and release gates.
+- `docs/OPERATIONS-RUNBOOK.md` — payment exceptions, refunds, incident response and launch operations.
